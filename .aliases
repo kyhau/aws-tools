@@ -162,6 +162,9 @@ alias eksctl-get-iamidentitymapping='eksctl get iamidentitymapping'
 alias eksctl-get-nodegroup-output-json='eksctl get nodegroup --output=json'
 alias eksctl-get-nodegroup-output-yaml='eksctl get nodegroup --output=yaml'
 
+alias kiro-chat-resume='kiro-cli chat --resume'
+alias kiro-chat-resume-picker-='kiro-cli chat --resume-picker'
+
 alias sam-local-invoke='sam local invoke'
 alias sam-local-generate-event='sam local generate-event'
 alias sam-local-start-api='sam local start-api'
