@@ -11,7 +11,6 @@
 ## Useful Libs and Tools
 
 - [amazon-ecs-cli-v2](https://aws.amazon.com/blogs/containers/announcing-the-amazon-ecs-cli-v2/) - Amazon ECS CLI v2
-- [copilot-cli](https://github.com/aws/copilot-cli) - AWS Copilot CLI - containerize apps on ECS/Fargate
 - [aws-samples/aws-fargate-fast-autoscaler](https://github.com/aws-samples/aws-fargate-fast-autoscaler) = AWS Fargate Fast AutoScaler (with CDK)
 - [docker/ecs-plugin](https://github.com/docker/ecs-plugin) - Docker CLI plugin for ECS
 

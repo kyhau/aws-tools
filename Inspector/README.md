@@ -8,12 +8,6 @@ Jump to
 
 ## Useful Libs and Tools
 - [vulnerability-scan-github-action-for-amazon-inspector](https://github.com/aws-actions/vulnerability-scan-github-action-for-amazon-inspector) - GitHub Action for Inspector
-- Inspector 1/Classic
-  - [awslabs/amazon-inspector-finding-forwarder](https://github.com/awslabs/amazon-inspector-finding-forwarder)
-  - [awslabs/amazon-inspector-agent-autodeploy](https://github.com/awslabs/amazon-inspector-agent-autodeploy)
-  - [awslabs/amazon-inspector-auto-remediate](https://github.com/awslabs/amazon-inspector-auto-remediate) -
-  This is an AWS Lambda job, written in Python, to automatically patch EC2 instances when an inspector assessment generates a CVE finding.
-  - https://github.com/degica/scheduled-inspector-run
 
 
 ## Useful Blog Posts

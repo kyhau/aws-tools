@@ -158,7 +158,6 @@ Adding or removing nodes as needed
 
 Autoscaling EKS on Fargate
 1. [Autoscaling EKS on Fargate with custom metrics](https://aws.amazon.com/blogs/containers/autoscaling-eks-on-fargate-with-custom-metrics/) with HorizontalPodAutoscaler
-   - Examples of configuring autoscaling based on HTTP traffic, CPU and/or memory usage, App Mesh traffic
 
 
 ## EKS Montoring, Logging, Alerting

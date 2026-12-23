@@ -1,19 +1,19 @@
 """
 List databases status.
-Supported: DocumentDB | DynamoDB | ElastiCache | MemoryDB | Neptune | RDS/Aurora | Redshift | Timestream | QLDB
+Supported: DocumentDB | DynamoDB | ElastiCache | MemoryDB | Neptune | RDS/Aurora | Redshift | Timestream
 TODO: Keyspaces
 
 Output: [
     {
         "AccountId": in-string,
         "Region": in-string,
-        "Service": docdb | dynamodb | elasticache | memorydb | neptune | rds | redshift | qldb
+        "Service": docdb | dynamodb | elasticache | memorydb | neptune | rds | redshift
         "Engine": dynamodb | aurora | aurora-* | mariadb | oracle-* | postgres | sqlserver-* | neptune | docdb | memcached | redis | timestream | qldb
         "Id": in-string,
         "BackupRetentionPeriod": in-days,
         "MultiAZ": True | False,
         "EncryptedAtRest": True | False,
-        "EncryptedInTransit": True | False,  # MemoryDB, QLDB
+        "EncryptedInTransit": True | False,  # MemoryDB
         "PubliclyAccessible": True | False,  # not available for Dynamodb, ElastiCache, MemoryDB
     },
 ]
@@ -206,33 +206,6 @@ class TimestreamHelper(Helper):
         except Exception as e:
             logging.error(e)
 
-class QLDBHelper(Helper):
-    def __init__(self):
-        super().__init__("qldb", "list_ledgers", result_key="Ledgers")
-
-    def process_response(self, item):
-        if item.get("State") == "ACTIVE":
-            ledge = self._client.describe_ledger(Name=item["Name"])
-            return {
-                "Service": self.name,
-                "Engine": self.name,
-                "Id": ledge.get("Name"),
-                "BackupRetentionPeriod": 0,
-                "MultiAZ": True,  # Always true
-                "EncryptedAtRest": ledge.get("EncryptionDescription", {}).get("EncryptionStatus") == "ENABLED",
-                "EncryptedInTransit": True,
-            }
-
-    def request_data(self):
-        params = {}
-        while True:
-            resp = self._client.list_ledgers(**params)
-            for item in resp[self._result_key]:
-                yield item
-            if resp.get("NextToken") is None:
-                break
-            params["NextToken"] = resp.get("NextToken")
-
 
 def process_account(session, account_id, aws_region):
     for service in [
@@ -242,7 +215,6 @@ def process_account(session, account_id, aws_region):
         RdsHelper(),
         RedshiftHelper(),
         TimestreamHelper(),
-        QLDBHelper(),
     ]:
         regions = session.get_available_regions(service.name) if aws_region == "all" else [aws_region]
         ret = []
