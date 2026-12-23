@@ -100,7 +100,6 @@
                     "ZipFile" : {
                         "Fn::Join": [ "", [
                             "'use strict';\n",
-                            "const AWS = require('aws-sdk');\n",
                             "const url = require('url');\n",
                             "const https = require('https');\n",
                             "\n",
@@ -205,7 +204,7 @@
             "webHookUrl" : { "Ref": "IncomingWebHookURL" }
             }
         },
-        "Runtime": "nodejs12.x",
+        "Runtime": "nodejs22.x",
         "MemorySize" : 128,
                 "Timeout": 10,
         "Description" : "Lambda to push SecurityHub findings to Slack",

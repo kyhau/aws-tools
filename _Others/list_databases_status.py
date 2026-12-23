@@ -8,7 +8,7 @@ Output: [
         "AccountId": in-string,
         "Region": in-string,
         "Service": docdb | dynamodb | elasticache | memorydb | neptune | rds | redshift
-        "Engine": dynamodb | aurora | aurora-* | mariadb | oracle-* | postgres | sqlserver-* | neptune | docdb | memcached | redis | timestream | qldb
+        "Engine": dynamodb | aurora | aurora-* | mariadb | oracle-* | postgres | sqlserver-* | neptune | docdb | memcached | redis | timestream
         "Id": in-string,
         "BackupRetentionPeriod": in-days,
         "MultiAZ": True | False,
