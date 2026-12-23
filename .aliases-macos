@@ -33,7 +33,6 @@ alias aws-cloudwatch-log-send-sample-event='python3 ${REPO_HOME}/CloudWatch/send
 alias aws-cloudwatch-put-cloudwatch-dashboard='python3 ${REPO_HOME}/CloudWatch/put_cloudwatch_dashboard.py'
 
 alias aws-cognito-token='python3 ${REPO_HOME}/Cognito/cognito_token.py'
-alias aws-cognito-users='python3 ${REPO_HOME}/Cognito/cognito_users.py'
 
 alias aws-config-list-all-resource-types='bash ${REPO_HOME}/Config/list_all_aws_config_resource_types.sh'
 alias aws-config-query='python3 ${REPO_HOME}/Config/query_configservice.py'
