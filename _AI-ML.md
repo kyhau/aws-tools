@@ -2,8 +2,8 @@
 
 Jump to
 - [Useful Libs and Tools](#useful-libs-and-tools)
-- [Bedrock](../Bedrock/README.md)
-- [SageMaker](../SageMaker/)
+- [Bedrock](Bedrock/README.md)
+- [SageMaker](SageMaker/)
 - [GenAI - Patterns](#genai---patterns)
 - [GenAI - Security](#genai---security)
 
