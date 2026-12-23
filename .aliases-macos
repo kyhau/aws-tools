@@ -182,7 +182,6 @@ alias update-aws-cdk-assume-role-credential-plugin='npm install -g cdk-assume-ro
 alias update-aws-cloudfront-hosting-toolkit='npm install -g @aws/cloudfront-hosting-toolkit'
 
 
-# alias update-aws-ecs-cli='bash ${REPO_HOME}/ECS/install_ecs_cli.sh'
 
 # alias update-aws-eksctl='bash ${REPO_HOME}/EKS/install_eksctl.sh'
 # alias update-aws-eks-aws-iam-authenticator='bash ${REPO_HOME}/EKS/install_eks_aws_iam_authenticator.sh'
