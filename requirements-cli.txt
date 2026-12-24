@@ -50,4 +50,4 @@ pip-audit                 # https://github.com/pypa/pip-audit
 # dependencies of cfn-lint and awscurl (Snyk project kyhau/aws-tools:requirements-cli.txt)
 setuptools>=65.5.1
 sympy>=1.14.0
-urllib3>=2.2.2
+urllib3>=2.8.1
