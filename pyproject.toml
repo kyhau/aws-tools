@@ -6,7 +6,7 @@ version = "0.0.0"
 description = "Scripts and lint tools for kyhau/aws-tools (excluding aws-multi)"
 requires-python = ">=3.14,<4.0"
 dependencies = [
-    "boto3>=1.35,<2.0",
+    "boto3>=1.45.5,<2.0",
     "click>=8.1,<9.0",
     "InquirerPy>=0.3.4,<0.4",  # AWS-Public/aws-public-ip-address-ranges.py
     "pycognito>=2024.5,<2027.0",  # Cognito/cognito_token.py
