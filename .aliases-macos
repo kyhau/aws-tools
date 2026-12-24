@@ -207,6 +207,6 @@ alias update-aws-eks-node-viewer='go install github.com/awslabs/eks-node-viewer/
 
 # alias update-awscii-cli='npm i -g @mhlabs/awscii-cli@latest'
 
-# alias update-git-secrets='bash ${REPO_HOME}/_Others/git-secrets/install-git-secrets.sh'
+# alias update-git-secrets='bash ${REPO_HOME}/Security/git-secrets/install-git-secrets.sh'
 
 # alias update-sam2aws='bash ${REPO_HOME}/saml2aws/install-saml2aws.sh'

@@ -209,6 +209,6 @@ alias update-aws-ssh-over-ssm='. ${REPO_HOME}/SSM/install_ssh_over_ssm.sh'
 
 alias update-awscii-cli='sudo npm i -g @mhlabs/awscii-cli@latest'
 
-alias update-git-secrets='. ${REPO_HOME}/_Others/git-secrets/install-git-secrets.sh'
+alias update-git-secrets='. ${REPO_HOME}/Security/git-secrets/install-git-secrets.sh'
 
 alias update-sam2aws='. ${REPO_HOME}/saml2aws/install-saml2aws.sh'
