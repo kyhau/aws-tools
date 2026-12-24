@@ -60,7 +60,7 @@ Resources:
             KmsKey:  !If
               - UseKms
               - !Ref KMSMasterKeyID
-              - AWS::NoValue
+              - !Ref AWS::NoValue
           OutputLocation: !Sub s3://${BucketName}/
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain

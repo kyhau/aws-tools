@@ -26,13 +26,15 @@ Conditions:
   SSEEnabled: !Not [!Equals [None, !Ref ServerSideEncryptionAlgorithm]]
   UseKms: !Equals ['aws:kms', !Ref ServerSideEncryptionAlgorithm]
   LoggingEnabled: !Not [!Equals [!Ref LogBucketName, '']]
+  VersioningEnabled: !Equals [Enabled, !Ref EnableVersioning]
 
 Resources:
   S3Bucket:
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Ref BucketName
-      ObjectLockEnabled: true
+      # Object Lock requires versioning to be Enabled
+      ObjectLockEnabled: !If [VersioningEnabled, true, !Ref AWS::NoValue]
       BucketEncryption: !If
         - SSEEnabled
         - ServerSideEncryptionConfiguration:

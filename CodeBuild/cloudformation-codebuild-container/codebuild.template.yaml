@@ -288,7 +288,7 @@ Resources:
         S3Bucket: !Ref LambdaZipsBucket
         S3Key: !Sub "quickstart-examples/samples/cloudformation-codebuild-container/${LambdaCodePath}"
       Handler: "lambda_codebuild.lambda_handler"
-      Runtime: python3.9
+      Runtime: python3.15
       Timeout: 300
       Role: !GetAtt CodeBuildLambdaExecutionRole.Arn
   CodeBuildLambdaExecutionRole:
