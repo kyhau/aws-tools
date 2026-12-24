@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Wait for the other checks
-        run: .github/scripts/ci-gate.sh "${GITHUB_REPOSITORY}" "${HEAD_SHA}" "CI gate"
+        run: bash .github/scripts/ci-gate.sh "${GITHUB_REPOSITORY}" "${HEAD_SHA}" "CI gate"
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
