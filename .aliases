@@ -25,7 +25,6 @@ alias aws-apigws='_aws_multi list_apigateway_apis.py'
 alias aws-apigw-deploy='_aws_tools APIGateway/deploy_apigw.py'
 alias aws-apigw-v2-deploy='_aws_tools APIGateway/deploy_apigw_v2.py'
 
-alias aws-apis-test='_aws_tools _Others/check_aws_apis.py'
 
 alias aws-athena-query-execution='_aws_tools Athena/athena_query_execution.py'
 
@@ -51,7 +50,6 @@ alias aws-config-list-all-resource-types='. ${REPO_HOME}/Config/list_all_aws_con
 alias aws-config-query='_aws_multi query_config_resources.py'
 alias aws-config-query-aggregate='_aws_multi query_config_aggregate_resources.py'
 
-alias aws-database-status-check='_aws_tools _Others/list_databases_status.py'
 
 alias aws-ddb-delete-table-item='_aws_tools DynamoDB/delete_table_items.py'
 alias aws-ddb-enable-contributor-insights='aws dynamodb update-contributor-insights --contributor-insights-action ENABLE --table-name '
