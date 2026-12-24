@@ -10,8 +10,7 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/kyhau/aws-tools)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](http://en.wikipedia.org/wiki/MIT_License)
 
-This repository includes some tools and sample code I created for building with AWS.<br>
-All notable changes to this project are documented in [CHANGELOG](./CHANGELOG.md).
+This repository includes some tools and sample code I created for building with AWS.
 
 Jump to:
 - [Built with](#built-with)
@@ -30,8 +29,6 @@ Jump to:
 - **Python** (3.14 and above) - Primary language for automation and tools
 - **Shell** (Bash) - System scripts and automation
 - **PowerShell** - Windows automation
-- **JavaScript/TypeScript** - AWS Lambda functions and CDK constructs
-- **Go** - High-performance CLI tools
 - **Docker** - Containerization
 
 ### 🏗️ Infrastructure as Code
@@ -50,7 +47,7 @@ Jump to:
 ### 🔐 Security & Code Quality
 - [**CodeQL**](https://codeql.github.com) - Automated security analysis ([workflow](.github/workflows/codeql-analysis.yml))
 - [**Gitleaks**](https://github.com/gitleaks/gitleaks) & [**TruffleHog**](https://github.com/trufflesecurity/trufflehog) - Secrets scanning ([workflow](.github/workflows/secrets-scan.yml))
-- [**Snyk**](https://github.com/snyk/actions) - Vulnerability scanning ([workflow](.github/workflows/aws-multi-build.yml))
+- [**Snyk**](https://github.com/snyk/actions) - Vulnerability scanning ([workflow](.github/workflows/snyk.yml))
 - [**Dependabot**](https://docs.github.com/en/code-security/dependabot) - Automated dependency updates ([config](.github/dependabot.yml))
 
 ## To run the scripts
@@ -77,6 +74,10 @@ Requires [uv](https://docs.astral.sh/uv/). The Python and uv versions are in [`.
     pip3 install -r requirements-cli.txt
     ```
 
+## My notes
+
+Notes for a service or topic without scripts are the `_<Name>.md` files at the repository root, for example [_Serverless.md](_Serverless.md) and [_Security.md](_Security.md). Service folders have their own `README.md`.
+
 ## Quick links for news, blogs and resources
 
 - [What's New with AWS?](https://aws.amazon.com/new/?nc2=h_ql_exm&whats-new-content-all.sort-by=item.additionalFields.postDateTime&whats-new-content-all.sort-order=desc&wn-featured-announcements.sort-by=item.additionalFields.numericSort&wn-featured-announcements.sort-order=asc) | feed https://aws.amazon.com/blogs/aws/feed/
@@ -97,13 +98,10 @@ Requires [uv](https://docs.astral.sh/uv/). The Python and uv versions are in [`.
 
 ### Other AWS related tools
 
-- AWS CLI interactive productivity booster (aws-shell) [awslabs/aws-shell](https://github.com/awslabs/aws-shell)
-- AWS Cloud Digital Interface (CDI) Software Development Kit (SDK) is a set of libraries and documentation for you to build - AWS Deployment Framework (ADF) [awslabs/aws-deployment-framework](https://github.com/awslabs/aws-deployment-framework)
+- AWS Cloud Digital Interface (CDI) SDK - libraries for building live video solutions on AWS - [aws/aws-cdi-sdk](https://github.com/aws/aws-cdi-sdk)
+- AWS Deployment Framework (ADF) - [awslabs/aws-deployment-framework](https://github.com/awslabs/aws-deployment-framework)
 - AWS ParallelCluster (enhanced version of CfnCluster) [aws/aws-parallelcluster](https://github.com/aws/aws-parallelcluster)
 - AWS Region Comparison Tool - https://region-comparison-tool.com/
-- AWS SaaS Boost - [awslabs/aws-saas-boost](https://github.com/awslabs/aws-saas-boost)
-- Amazon Honeycode - [builder.honeycode.aws](https://builder.honeycode.aws/) - RETIRED
-- Live video solutions on AWS - [aws/aws-cdi-sdk](https://github.com/aws/aws-cdi-sdk)
 - awscii - render predefined AWS graphs in ASCII art - [mhlabs/awscii-cli](https://github.com/mhlabs/awscii-cli)
 - bash-my-aws - [bash-my-universe/bash-my-aws](https://github.com/bash-my-universe/bash-my-aws.git)
 
