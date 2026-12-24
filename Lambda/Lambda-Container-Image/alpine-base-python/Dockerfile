@@ -1,7 +1,7 @@
 # Define global args
 ARG FUNCTION_DIR="/home/app/"
-ARG RUNTIME_VERSION="3.9"
-ARG DISTRO_VERSION="3.12"
+ARG RUNTIME_VERSION="3.15"
+ARG DISTRO_VERSION="3.25"
 
 # Stage 1 - bundle base image + runtime
 # Grab a fresh copy of the image and install GCC
@@ -18,7 +18,6 @@ RUN apk add --no-cache \
     libtool \
     autoconf \
     automake \
-    libexecinfo-dev \
     make \
     cmake \
     libcurl

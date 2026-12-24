@@ -40,11 +40,11 @@ The diagram below describes the current architecture of the application.
 ### Step 1: Review and update app settings
 
 1. Update settings in [dev.yml](environment/dev.yml), and create one for dev/prd when needed.
-2. Update runner in GitHub Actions workflow [bedrock-build.yml](.github/workflows/bedrock-build.yml)
+2. Update runner in GitHub Actions workflow [bedrock-build.yml](../../../.github/workflows/bedrock-build.yml)
 
 ### Step 4: Deploy the Slack App
 
-You can deploy the Slack App with the GitHub Actions workflow [assistant-deploy](.github/workflows/bedrock-build.yml).
+You can deploy the Slack App with the GitHub Actions workflow [assistant-deploy](../../../.github/workflows/bedrock-build.yml).
 
 ** Make sure the stack will be deployed in an AWS region where Amazon Bedrock with the [supported foundation models (FMs)](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) are available.
 
@@ -66,7 +66,7 @@ The code in this project is organised as follows:
 
 ## Local Development
 
-- You can use [Makefile](Makefile) locally. For the sequence of call, see the GitHub Actions workflow [bedrock-build.yml](.github/workflows/bedrock-build.yml).
+- You can use [Makefile](Makefile) locally. For the sequence of call, see the GitHub Actions workflow [bedrock-build.yml](../../../.github/workflows/bedrock-build.yml).
 
 ## References
 

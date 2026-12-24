@@ -1,0 +1,13 @@
+---
+description: Point Cursor at AGENTS.md and Copilot instructions; read before coding
+alwaysApply: true
+---
+
+# Project context
+
+Before changing code, suggesting shell commands, or describing CI or deploy steps, read these files from the **repository root** (they are the source of truth for this repo):
+
+- `AGENTS.md` — layout, make targets, CI and dependencies, and repo-specific skill triggers
+- `.github/copilot-instructions.md` — Python, alias and docs conventions, git rules
+
+Apply **personal, organisation, and global** skills from your environment when they match the task (for example under `~/.cursor/skills/`), in addition to any repo skill triggers in `AGENTS.md`. Do not assume stack names, commands, or conventions from memory if they differ from those files.

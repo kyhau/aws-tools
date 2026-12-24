@@ -324,7 +324,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       Handler: api-backend.handler
-      Runtime: python3.8
+      Runtime: python3.15
       Description: Receives API requests for invocations through API Gateway
       MemorySize: 128
       Timeout: 10
@@ -406,7 +406,7 @@ Resources:
     Condition: cDeployToVPC
     Properties:
       Description: Retrieve prefix lists for use in Security Groups
-      Runtime: python3.8
+      Runtime: python3.15
       Handler: lambda_function.handler
       CodeUri: s3://private-api-deployment-ap-southeast-2-123456789012/3256beaa6ed5fec6c779c8c6d3b08d9e
       Timeout: 300

@@ -4,8 +4,15 @@ on:
   push:
     paths:
       - .github/**
-      - '**/cfn/*.yaml'
-      - '**/cfn/*.yml'
+      - "**/cfn/*.yaml"
+      - "**/cfn/*.yml"
+      - .tool-versions
+      - Makefile
+      - pyproject.toml
+      - uv.lock
+
+permissions:
+  contents: read  # checkout repository source
 
 defaults:
   run:
@@ -15,9 +22,20 @@ jobs:
   lint:
     name: Run yamllint and cfn-lint with common config
     runs-on: ubuntu-latest
+    env:
+      UV_LOCKED: true  # fail when uv.lock does not match pyproject.toml
     steps:
       - name: Checkout sources
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version-file: .tool-versions
+          enable-cache: true
+
+      - name: Install dependencies
+        run: make install-ci
 
       - name: Run lint
         run: make lint

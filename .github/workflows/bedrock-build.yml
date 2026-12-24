@@ -5,7 +5,12 @@ on:
   push:
     paths:
       - .github/workflows/bedrock-build.yml
+      - .flake8
+      - .tool-versions
       - Bedrock/cdk/**
+
+permissions:
+  contents: read  # checkout repository source
 
 concurrency:
   cancel-in-progress: true
@@ -25,19 +30,13 @@ jobs:
     env:
       ENV_STAGE: dev
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - run: make lint-python
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .tool-versions
       - name: Set up aws-cdk
         run: make install-cdk
-      - name: Print deployment environment
-        run: |
-          echo "INFO: cdk version: $(cdk --version)"
-          echo "INFO: node version: $(node --version)"
-          echo "INFO: npm version: $(npm --version)"
-          echo "INFO: python3 version: $(python3 --version)"
       - name: Run cdk synth
         run: make synth
 
@@ -50,19 +49,13 @@ jobs:
     env:
       ENV_STAGE: dev
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - run: make lint-python
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .tool-versions
       - name: Set up aws-cdk
         run: make install-cdk
-      - name: Print deployment environment
-        run: |
-          echo "INFO: cdk version: $(cdk --version)"
-          echo "INFO: node version: $(node --version)"
-          echo "INFO: npm version: $(npm --version)"
-          echo "INFO: python3 version: $(python3 --version)"
       - name: Run cdk synth
         run: make synth
 
@@ -75,18 +68,12 @@ jobs:
     env:
       ENV_STAGE: dev
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - run: make lint-python
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .tool-versions
       - name: Set up aws-cdk
         run: make install-cdk
-      - name: Print deployment environment
-        run: |
-          echo "INFO: cdk version: $(cdk --version)"
-          echo "INFO: node version: $(node --version)"
-          echo "INFO: npm version: $(npm --version)"
-          echo "INFO: python3 version: $(python3 --version)"
       - name: Run cdk synth
         run: make synth-local

@@ -1,5 +1,0 @@
-# CLI tools that are installed using pip
-aws-shell
-pygments>=2.21.0 # not directly required, pinned by Snyk to avoid a vulnerability
-rsa>=4.7 # not directly required, pinned by Snyk to avoid a vulnerability
-pyasn1>=0.6.2 # not directly required, pinned by Snyk to avoid a vulnerability

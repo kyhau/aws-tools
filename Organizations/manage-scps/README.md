@@ -6,10 +6,10 @@ This script supports
 
 ## Usage
 
-First, install requirements
+First, install the dependencies (from the repository root, see [README](../../README.md)):
 
 ```bash
-pip install -r requirements.txt
+make setup-init
 ```
 
 ### To compare local policy files with the current deployed SCPs

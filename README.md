@@ -1,17 +1,16 @@
 # aws-tools
 
-[![Common Helper Build](https://github.com/kyhau/aws-tools/actions/workflows/common-helper-build.yml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/common-helper-build.yml)
+[![AWS Multi Build](https://github.com/kyhau/aws-tools/actions/workflows/aws-multi-build.yml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/aws-multi-build.yml)
 [![Lint](https://github.com/kyhau/aws-tools/actions/workflows/lint.yaml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/lint.yaml)
 [![Codecov](https://codecov.io/gh/kyhau/aws-tools/branch/main/graph/badge.svg)](https://codecov.io/gh/kyhau/aws-tools)
 [![CodeQL](https://github.com/kyhau/aws-tools/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/codeql-analysis.yml)
 [![Secrets Scan](https://github.com/kyhau/aws-tools/actions/workflows/secrets-scan.yml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/secrets-scan.yml)
-![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
+![Python Version](https://img.shields.io/badge/python-3.14%20%7C%203.15-blue)
 ![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)
 ![GitHub last commit](https://img.shields.io/github/last-commit/kyhau/aws-tools)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](http://en.wikipedia.org/wiki/MIT_License)
 
-This repository includes some tools and sample code I created for building with AWS.<br>
-All notable changes to this project are documented in [CHANGELOG](./CHANGELOG.md).
+This repository includes some tools and sample code I created for building with AWS.
 
 Jump to:
 - [Built with](#built-with)
@@ -27,11 +26,9 @@ Jump to:
 ## Built with
 
 ### 💻 Languages & Technologies
-- **Python** (3.10, 3.11, 3.12, 3.13) - Primary language for automation and tools
+- **Python** (3.14 and above) - Primary language for automation and tools
 - **Shell** (Bash) - System scripts and automation
 - **PowerShell** - Windows automation
-- **JavaScript/TypeScript** - AWS Lambda functions and CDK constructs
-- **Go** - High-performance CLI tools
 - **Docker** - Containerization
 
 ### 🏗️ Infrastructure as Code
@@ -41,7 +38,7 @@ Jump to:
 - [**cfn-lint**](https://github.com/aws-cloudformation/cfn-lint) - CloudFormation template validation
 
 ### 🔧 Development Tools
-- [**Poetry**](https://python-poetry.org/) - Python dependency management ([_common](./_common))
+- [**uv**](https://docs.astral.sh/uv/) - Python dependency management ([aws-multi](./aws-multi))
 - [**pytest**](https://pytest.org/) - Testing framework with coverage reporting
 - [**black**](https://github.com/psf/black) - Python code formatter
 - [**flake8**](https://github.com/PyCQA/flake8) - Python linting
@@ -50,7 +47,7 @@ Jump to:
 ### 🔐 Security & Code Quality
 - [**CodeQL**](https://codeql.github.com) - Automated security analysis ([workflow](.github/workflows/codeql-analysis.yml))
 - [**Gitleaks**](https://github.com/gitleaks/gitleaks) & [**TruffleHog**](https://github.com/trufflesecurity/trufflehog) - Secrets scanning ([workflow](.github/workflows/secrets-scan.yml))
-- [**Snyk**](https://github.com/snyk/actions) - Vulnerability scanning ([workflow](.github/workflows/common-helper-build.yml))
+- [**Snyk**](https://github.com/snyk/actions) - Vulnerability scanning ([workflow](.github/workflows/snyk.yml))
 - [**Dependabot**](https://docs.github.com/en/code-security/dependabot) - Automated dependency updates ([config](.github/dependabot.yml))
 
 ## To run the scripts
@@ -61,15 +58,13 @@ Jump to:
 
 ### For running Python scripts
 
-- Most of the Python scripts support processing multiple AWS accounts (via AWS profiles in `~/.aws/credentials`) and AWS regions using `AwsApiHelper` in the common [helper.aws.AwsApiHelper](./_common/helper/aws.py) module.
-- Automated tests run with Python 3.10, 3.11, 3.12, 3.13
-- To start, install dependencies by running:
+Requires [uv](https://docs.astral.sh/uv/). The Python and uv versions are in [`.tool-versions`](.tool-versions).
+
+- [aws-multi](./aws-multi) holds the scripts that run across all AWS profiles in `~/.aws` and all regions, with its own `Makefile`: `make -C aws-multi setup-init`.
+- The other Python scripts use the root project: `make setup-init`. `make lint` runs yamllint and cfn-lint, the same as the Lint workflow.
+- Set aliases (optional). Each alias runs its script with `uv run` in the right project, so nothing is installed in a global environment:
     ```
-    pip3 install -r requirements.txt
-    ```
-- Set aliases (optional):
-    ```
-    source .aliases
+    source .aliases          # or .aliases-macos
     ```
 
 ### For running CLI tools and shell scripts
@@ -78,6 +73,10 @@ Jump to:
     ```
     pip3 install -r requirements-cli.txt
     ```
+
+## My notes
+
+Notes for a service or topic without scripts are the `_<Name>.md` files at the repository root, for example [_Serverless.md](_Serverless.md) and [_Security.md](_Security.md). Service folders have their own `README.md`.
 
 ## Quick links for news, blogs and resources
 
@@ -99,13 +98,10 @@ Jump to:
 
 ### Other AWS related tools
 
-- AWS CLI interactive productivity booster (aws-shell) [awslabs/aws-shell](https://github.com/awslabs/aws-shell)
-- AWS Cloud Digital Interface (CDI) Software Development Kit (SDK) is a set of libraries and documentation for you to build - AWS Deployment Framework (ADF) [awslabs/aws-deployment-framework](https://github.com/awslabs/aws-deployment-framework)
+- AWS Cloud Digital Interface (CDI) SDK - libraries for building live video solutions on AWS - [aws/aws-cdi-sdk](https://github.com/aws/aws-cdi-sdk)
+- AWS Deployment Framework (ADF) - [awslabs/aws-deployment-framework](https://github.com/awslabs/aws-deployment-framework)
 - AWS ParallelCluster (enhanced version of CfnCluster) [aws/aws-parallelcluster](https://github.com/aws/aws-parallelcluster)
 - AWS Region Comparison Tool - https://region-comparison-tool.com/
-- AWS SaaS Boost - [awslabs/aws-saas-boost](https://github.com/awslabs/aws-saas-boost)
-- Amazon Honeycode - [builder.honeycode.aws](https://builder.honeycode.aws/) - RETIRED
-- Live video solutions on AWS - [aws/aws-cdi-sdk](https://github.com/aws/aws-cdi-sdk)
 - awscii - render predefined AWS graphs in ASCII art - [mhlabs/awscii-cli](https://github.com/mhlabs/awscii-cli)
 - bash-my-aws - [bash-my-universe/bash-my-aws](https://github.com/bash-my-universe/bash-my-aws.git)
 

@@ -31,7 +31,6 @@ yamllint                  # https://github.com/adrienverge/yamllint
 
 #awslambdaric             # https://github.com/aws/aws-lambda-python-runtime-interface-client
 #aws-sam-cli              # require docker, https://github.com/aws/aws-sam-cli
-#chalice                  # https://github.com/aws/chalice
 #awscli-local             # https://github.com/localstack/awscli-local
 #localstack               # https://github.com/localstack/localstack
 
@@ -46,7 +45,9 @@ pip-audit                 # https://github.com/pypa/pip-audit
 #pre-commit               # https://pre-commit.com/
 #pydot                    # use tegether with cfn-lint to generate DOT file, require graphviz
 #yq                       # YAML/XML processor - jq wrapper for YAML/XML documents, https://github.com/kislyuk/yq
-setuptools>=65.5.1        # not directly required, pinned by Snyk to avoid a vulnerability
-sympy>=1.12               # not directly required, pinned by Snyk to avoid a vulnerability
-requests>=2.32.0          # not directly required, pinned by Snyk to avoid a vulnerability
-urllib3>=2.7.0 # not directly required, pinned by Snyk to avoid a vulnerability
+
+# Not used directly. Minimum versions that fix vulnerabilities Snyk reports in the
+# dependencies of cfn-lint and awscurl (Snyk project kyhau/aws-tools:requirements-cli.txt)
+setuptools>=65.5.1
+sympy>=1.12
+urllib3>=2.2.2

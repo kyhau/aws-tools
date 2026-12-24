@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+required-version = ">=0.12.18,<0.15"
+
+[project]
+name = "awslib"
+version = "0.1.0-dev0"
+description = "Library and scripts that run AWS queries across accounts and regions"
+readme = "README.md"
+requires-python = ">=3.14,<4.0"
+license = {text = "MIT"}
+authors = [
+    {name = "Kay Hau", email = "virtualda@gmail.com"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = [
+    "boto3>=1.35,<2.0",
+    "click>=8.1,<9.0",
+    "fire>=0.6,<1.0",
+    "InquirerPy>=0.3.4,<0.4",
+    "prompt-toolkit>=3.0.13,<4.0",
+    "pyyaml>=6.0.4,<7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kyhau/aws-tools/"
+Repository = "https://github.com/kyhau/aws-tools/"
+
+[project.scripts]
+awslib = "awslib:print_all_console_scripts"
+
+[dependency-groups]
+dev = [
+    "black>=26.10,<27.0",
+    "flake8>=7.3,<8.0",
+]
+test = [
+    "pytest>=9.1,<10.0",
+    "pytest-cov>=7.0,<8.0",
+    "pytest-mock>=3.15,<4.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py314"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["awslib"]
+
+# Pytest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [".tox", "env", ".eggs", "dist", "build"]
+xfail_strict = true
+addopts = "--strict-markers"
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["awslib"]
+omit = [
+    "setup.py",
+    "*__init__.py",
+    "*/tests/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]

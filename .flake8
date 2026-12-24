@@ -1,0 +1,8 @@
+[flake8]
+# Used by the CDK apps and the scripts outside aws-multi (aws-multi has its own .flake8).
+# Same rules as the former setup.cfg.
+extend-ignore =
+    E501,
+    F541,
+    W503,
+    W605

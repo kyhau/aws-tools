@@ -3,9 +3,11 @@ coverage:
   round: down
   range: 70...100
   status:
-    project: true
+    project:
+      default:
+        target: 80%  # same gate as make test-with-coverage in aws-multi
     patch: false
     changes: false
 comment:
-  layout: "header, diff"
+  layout: header, diff
   behavior: default

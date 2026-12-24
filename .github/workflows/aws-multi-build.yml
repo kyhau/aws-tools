@@ -1,0 +1,92 @@
+name: AWS Multi - Build
+
+run-name: AWS Multi @ ${{ github.ref_name }}
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - .github/workflows/aws-multi-build.yml
+      - .tool-versions
+      - aws-multi/awslib/**
+      - aws-multi/scripts/**
+      - aws-multi/tests/**
+      - aws-multi/Makefile
+      - aws-multi/pyproject.toml
+      - aws-multi/uv.lock
+  pull_request:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read  # checkout repository source
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: aws-multi
+
+jobs:
+  lint-and-test:
+    name: Lint and test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    env:
+      UV_LOCKED: true  # fail when uv.lock does not match pyproject.toml
+    strategy:
+      fail-fast: false
+      matrix:
+        # Supported versions (requires-python >= 3.14). Coverage is uploaded once.
+        python-version: ["3.14", "3.15"]
+        include:
+          - python-version: "3.15"
+            upload-coverage: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version-file: .tool-versions
+          enable-cache: true
+
+      - name: Install dependencies
+        run: make install-ci UV_PYTHON=${{ matrix.python-version }}
+
+      - name: Lint
+        run: make lint UV_PYTHON=${{ matrix.python-version }}
+
+      - name: Test
+        run: make test-with-coverage UV_PYTHON=${{ matrix.python-version }}
+
+      - name: Upload coverage to Codecov
+        if: matrix.upload-coverage
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  # v7.2.0
+        with:
+          files: aws-multi/coverage.xml
+          flags: awslib
+          name: codecov-awslib
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  build:
+    name: Build package
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    env:
+      UV_LOCKED: true  # fail when uv.lock does not match pyproject.toml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version-file: .tool-versions
+          enable-cache: true
+
+      - name: Build package
+        run: make build

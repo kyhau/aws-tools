@@ -1,0 +1,29 @@
+# One always-on check that passes only when every other GitHub Actions check on the
+# pull request's head commit has passed. It is the required status check for main, so
+# Dependabot auto-merge waits for lint, tests and CDK builds as well as the secrets scans.
+name: CI Gate
+
+on: pull_request
+
+permissions:
+  checks: read    # read the results of the other workflows on this commit
+  contents: read  # checkout the gate script
+
+# A new push replaces the gate run for the previous commit
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci-gate:
+    name: CI gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Wait for the other checks
+        run: bash .github/scripts/ci-gate.sh "${GITHUB_REPOSITORY}" "${HEAD_SHA}" "CI gate"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
