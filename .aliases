@@ -205,7 +205,6 @@ alias update-aws-eks-kubectl='. ${REPO_HOME}/EKS/install_eks_kubectl.sh'
 alias update-aws-fault-tolerance-analyser='. ${REPO_HOME}/FIS/fault-tolerance-analyser/install-fault-tolerance-analyser.sh'
 
 alias update-aws-sam-cli='. ${REPO_HOME}/SAM-and-ServerlessApplicationRepository/install-sam-cli.sh'
-alias update-aws-sam-cli-beta-cdk='. ${REPO_HOME}/SAM-and-ServerlessApplicationRepository/install-sam-cli-beta-cdk.sh'
 
 alias update-aws-session-manager-plugin='. ${REPO_HOME}/SSM/install_aws_session_manager_plugin_ubuntu.sh'
 alias update-aws-ssh-over-ssm='. ${REPO_HOME}/SSM/install_ssh_over_ssm.sh'

@@ -203,7 +203,6 @@ alias update-aws-eks-node-viewer='go install github.com/awslabs/eks-node-viewer/
 # alias update-aws-fault-tolerance-analyser='bash ${REPO_HOME}/FIS/fault-tolerance-analyser/install-fault-tolerance-analyser.sh'
 
 # alias update-aws-sam-cli='bash ${REPO_HOME}/SAM-and-ServerlessApplicationRepository/install-sam-cli.sh'
-# alias update-aws-sam-cli-beta-cdk='bash ${REPO_HOME}/SAM-and-ServerlessApplicationRepository/install-sam-cli-beta-cdk.sh'
 
 # alias update-aws-session-manager-plugin='bash ${REPO_HOME}/SSM/install_aws_session_manager_plugin_ubuntu.sh'
 # alias update-aws-ssh-over-ssm='bash ${REPO_HOME}/SSM/install_ssh_over_ssm.sh'
