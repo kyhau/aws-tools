@@ -48,6 +48,9 @@ test = [
     "pytest-mock~=3.15.0",
 ]
 
+[tool.black]
+line-length = 100
+
 [tool.hatch.build.targets.wheel]
 packages = ["awslib"]
 
