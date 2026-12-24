@@ -41,7 +41,7 @@ Jump to:
 - [**cfn-lint**](https://github.com/aws-cloudformation/cfn-lint) - CloudFormation template validation
 
 ### 🔧 Development Tools
-- [**Poetry**](https://python-poetry.org/) - Python dependency management ([aws-multi](./aws-multi))
+- [**uv**](https://docs.astral.sh/uv/) - Python dependency management ([aws-multi](./aws-multi))
 - [**pytest**](https://pytest.org/) - Testing framework with coverage reporting
 - [**black**](https://github.com/psf/black) - Python code formatter
 - [**flake8**](https://github.com/PyCQA/flake8) - Python linting

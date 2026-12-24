@@ -1,66 +1,122 @@
-.PHONY: help setup-init setup-venv lock update-deps install install-dev install-test install-all format-python lint-python lint-yaml pre-commit test test-with-coverage build clean clean-all
+# Makefile for aws-multi (awslib and scripts) using uv
+#
+# Quick start:
+#   make setup-init              # First-time setup
+#   make test-with-coverage      # Run tests
+#   make pre-commit              # Format, lint, test (run before committing)
+#
+# For all targets: make help
 
-PACKAGE_NAME := awslib
-TEST_PATH := tests/
-POETRY := poetry
+.PHONY: help update-uv setup-venv setup-init install-python-deps install-ci \
+        lock-python update-python-deps \
+        test test-with-coverage \
+        format-python lint-python lint pre-commit \
+        build clean clean-all
+
+################################################################################
+# Variables
+export UV_PROJECT_ENVIRONMENT := .venv
+TOOL_VERSIONS := ../.tool-versions
+export UV_PYTHON := $(shell awk '$$1 == "python" {print $$2}' $(TOOL_VERSIONS) 2>/dev/null)
+ifeq ($(strip $(UV_PYTHON)),)
+$(error No python version found in $(TOOL_VERSIONS))
+endif
+
+SRC_PATHS  := awslib
+TEST_PATHS := tests
+VENV_DIR   := .venv
 
 .DEFAULT_GOAL := help
 
+################################################################################
+# Help
 help: ## Show this help message
 	@echo 'Usage: make [target]'
 	@echo ''
 	@echo 'Available targets:'
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
+	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  \033[36m%-22s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@echo ''
+	@echo 'Quick start:'
+	@echo '  make setup-init && make test-with-coverage'
 
-setup-init: setup-venv lock install-all ## Complete first-time setup (configure venv, lock, install all deps)
+################################################################################
+# Setup
+update-uv: ## Update uv, check it against pyproject.toml and pin it in the root .tool-versions
+	@if uv self update --dry-run >/dev/null 2>&1; then \
+		uv self update; \
+	elif command -v brew >/dev/null 2>&1 && brew list --formula uv >/dev/null 2>&1; then \
+		brew upgrade uv; \
+	else \
+		echo "INFO: uv was not installed by its standalone installer or Homebrew; update it with your package manager"; \
+	fi
+	@uv version --no-sync --short >/dev/null || \
+		(echo "ERROR: $$(uv --version) is outside [tool.uv] required-version in pyproject.toml"; exit 1)
+	@version=$$(uv --version) && version=$${version#uv } && version=$${version%% *} && \
+	python3 -c 'import pathlib, re, sys; p = pathlib.Path(sys.argv[2]); text, count = re.subn(r"(?m)^uv .+$$", "uv " + sys.argv[1], p.read_text()); count == 1 or sys.exit("Expected one uv entry in " + sys.argv[2]); p.write_text(text)' "$$version" "$(TOOL_VERSIONS)" && \
+	echo "Pinned uv $$version in $(TOOL_VERSIONS)"
 
-setup-venv: ## Configure Poetry to use .venv in project directory
-	$(POETRY) config virtualenvs.in-project true --local
+setup-venv: ## Create .venv using uv (version from the root .tool-versions)
+	@[ -d $(VENV_DIR) ] || uv venv $(VENV_DIR) --python $(UV_PYTHON) --seed
+	@[ -f $(VENV_DIR)/bin/python ] || (echo "Error: venv not created"; exit 1)
+	@echo "Python: $$($(VENV_DIR)/bin/python --version)"
 
-lock: ## Regenerate poetry.lock from pyproject.toml
-	$(POETRY) lock
+setup-init: setup-venv lock-python install-python-deps ## First-time setup (venv, lock, install all)
 
-update-deps: ## Update dependencies to latest compatible versions
-	$(POETRY) update
+################################################################################
+# Installation
+install-python-deps: setup-venv ## Install all Python dependency groups (main + dev + test)
+	uv sync --all-groups
 
-install: ## Install main dependencies only
-	$(POETRY) install --only main
+install-ci: install-python-deps ## Install all dependencies for CI
 
-install-dev: ## Install main + dev dependencies
-	$(POETRY) install --only main,dev
+################################################################################
+# Dependency management
+lock-python: setup-venv ## Regenerate uv.lock from pyproject.toml
+	uv lock
 
-install-test: ## Install main + test dependencies
-	$(POETRY) install --only main,test
+update-python-deps: setup-venv ## Update Python dependencies to latest compatible versions
+	uv lock --upgrade
 
-install-all: ## Install all dependencies (main + dev + test)
-	$(POETRY) install
+################################################################################
+# Testing
+test: install-python-deps ## Run all tests
+	uv run pytest $(TEST_PATHS)
 
-format-python: install-dev ## Format Python code with black
-	@$(POETRY) run black $(PACKAGE_NAME)/ $(TEST_PATH)
+test-with-coverage: install-python-deps ## Run all tests with branch coverage and an 80% gate
+	uv run pytest $(TEST_PATHS) \
+		-v \
+		$(foreach p,$(SRC_PATHS),--cov=$(p)) \
+		--cov-branch \
+		--cov-fail-under=80 \
+		--cov-report=term-missing \
+		--cov-report=xml:coverage.xml
 
-lint-python: install-dev ## Lint Python code with flake8
-	@$(POETRY) run flake8 --max-line-length=100 $(PACKAGE_NAME)/ $(TEST_PATH)
+################################################################################
+# Code quality
+format-python: install-python-deps ## Format Python code with black
+	uv run black $(SRC_PATHS) $(TEST_PATHS)
 
-lint-yaml: install-dev ## Lint YAML files with yamllint
-	@$(POETRY) run yamllint -c .yamllint.yml . || true
+lint-python: install-python-deps ## Lint Python code with flake8
+	uv run flake8 $(SRC_PATHS) $(TEST_PATHS)
 
-pre-commit: format-python lint-python test-with-coverage ## Run all quality checks (format, lint, test)
-	@echo "✓ All pre-commit checks passed!"
+lint: lint-python ## Run all linters
 
-test: install-test ## Run unit tests without coverage
-	@$(POETRY) run pytest $(TEST_PATH) -v
+pre-commit: format-python lint test-with-coverage ## Format, lint, test (run before committing)
 
-test-with-coverage: install-test ## Run unit tests with coverage reporting
-	@$(POETRY) run pytest --cov=$(PACKAGE_NAME) --cov-report=xml:coverage.xml --cov-report=term $(TEST_PATH)
+################################################################################
+# Build
+build: setup-venv ## Build the Python package
+	uv build
 
-build: install-all ## Build the Python package
-	@$(POETRY) build
+################################################################################
+# Cleanup
+clean: ## Remove test and build artifacts
+	rm -rf build dist coverage.xml htmlcov
+	find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
+	find . -name ".pytest_cache" -type d -exec rm -rf {} + 2>/dev/null || true
+	find . -name "*.egg-info" -type d -exec rm -rf {} + 2>/dev/null || true
+	find . -name ".coverage" -type f -delete 2>/dev/null || true
+	find . -name "*.pyc" -type f -delete 2>/dev/null || true
 
-clean: ## Clean test artifacts, build artifacts and temporary files
-	@rm -rf build/ dist/ *.egg-info .pytest_cache .coverage htmlcov/ .tox/ junit.xml coverage.xml
-	@find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
-	@find . -type f -name '*.pyc' -delete
-	@find . -type f -name '*.pyo' -delete
-
-clean-all: clean ## Clean everything including virtual environment
-	@rm -rf .venv/
+clean-all: clean ## Remove everything including .venv
+	rm -rf $(VENV_DIR)

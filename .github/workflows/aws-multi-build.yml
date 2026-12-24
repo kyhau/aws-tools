@@ -4,24 +4,22 @@ run-name: AWS Multi @ ${{ github.ref_name }}
 
 on:
   push:
-    branches: [main, master]
-    paths:
+    branches: [main]
+    paths: &paths
       - .github/workflows/aws-multi-build.yml
+      - .tool-versions
       - aws-multi/awslib/**
       - aws-multi/tests/**
       - aws-multi/Makefile
-      - aws-multi/poetry.lock
       - aws-multi/pyproject.toml
+      - aws-multi/uv.lock
   pull_request:
-    branches: [main, master]
-    paths:
-      - .github/workflows/aws-multi-build.yml
-      - aws-multi/awslib/**
-      - aws-multi/tests/**
-      - aws-multi/Makefile
-      - aws-multi/poetry.lock
-      - aws-multi/pyproject.toml
+    branches: [main]
+    paths: *paths
   workflow_dispatch:
+
+permissions:
+  contents: read  # checkout repository source
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -33,80 +31,40 @@ defaults:
     working-directory: aws-multi
 
 jobs:
-  lint:
-    name: Lint code
+  lint-and-test:
+    name: Lint and test (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout sources
-        uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-
-      - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          version: latest
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-
-      - name: Lint Python
-        run: make lint-python
-
-  test:
-    needs: lint
-    name: Test Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    env:
+      UV_LOCKED: true  # fail when uv.lock does not match pyproject.toml
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
-
+        # Supported versions (requires-python >= 3.14). Coverage is uploaded once.
+        python-version: ["3.14", "3.15"]
+        include:
+          - python-version: "3.15"
+            upload-coverage: true
     steps:
-      - name: Checkout sources
-        uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          version: latest
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-
-      - name: Load cached venv
-        id: cached-poetry-dependencies
-        uses: actions/cache@v6
-        with:
-          path: aws-multi/.venv
-          key: venv-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('aws-multi/poetry.lock') }}
+          version-file: .tool-versions
+          enable-cache: true
 
       - name: Install dependencies
-        if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-        run: make install-test
+        run: make install-ci UV_PYTHON=${{ matrix.python-version }}
 
-      - name: Install project
-        run: poetry install --no-interaction
+      - name: Lint
+        run: make lint UV_PYTHON=${{ matrix.python-version }}
 
-      - name: Run pip check
-        run: poetry run pip check
-
-      - name: Run tests with coverage
-        if: matrix.python-version == '3.13'
-        run: make test-with-coverage
-
-      - name: Run tests without coverage
-        if: matrix.python-version != '3.13'
-        run: make test
+      - name: Test
+        run: make test-with-coverage UV_PYTHON=${{ matrix.python-version }}
 
       - name: Upload coverage to Codecov
-        if: matrix.python-version == '3.13'
-        uses: codecov/codecov-action@v7
+        if: matrix.upload-coverage
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  # v7.2.0
         with:
           files: aws-multi/coverage.xml
           flags: awslib
@@ -115,27 +73,19 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
   build:
-    needs: test
     name: Build package
+    needs: lint-and-test
     runs-on: ubuntu-latest
+    env:
+      UV_LOCKED: true  # fail when uv.lock does not match pyproject.toml
     steps:
-      - name: Checkout sources
-        uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          python-version: "3.13"
-
-      - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          version: latest
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-
-      - name: Install dependencies
-        run: make install-all
+          version-file: .tool-versions
+          enable-cache: true
 
       - name: Build package
         run: make build
