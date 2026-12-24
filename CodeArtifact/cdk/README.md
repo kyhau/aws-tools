@@ -20,16 +20,16 @@ This folder includes infrastructure-as-code (IaC) of
 - [cfn-lint](https://github.com/aws-cloudformation/cfn-lint) is used for Python formatting.
 - [flake8](https://github.com/PyCQA/flake8) is used for Python linting.
 - [yamllint](https://github.com/adrienverge/yamllint) is used for GitHub Actions workflow linting.
-- [Dependabot version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates) is [enabled](.github/dependabot.yml) in this repository.
+- [Dependabot version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates) is [enabled](../../.github/dependabot.yml) in this repository.
 
 ## Deployment
 
 Modify the GitHub Actions workflow for deployment
-- [.github/workflows/codeartifact-build.yml](.github/workflows/codeartifact-build.yml)
+- [.github/workflows/codeartifact-build.yml](../../.github/workflows/codeartifact-build.yml)
 
 ## Local Development
 
-[Makefile](./Makefile) is used for both GitHub Actions workflows and local development.
+[Makefile](central_resources/Makefile) (and [account_resources/Makefile](account_resources/Makefile)) is used for both GitHub Actions workflows and local development.
 
 ### Run CDK tests locally
 ```

@@ -58,7 +58,7 @@ server {
 }
 ```
 
-Example: see [test_ssrf.sh](test_ssrf.sh)
+Example: see [test_ssrf.md](test_ssrf.md)
 
 
 ## Fix

@@ -5,8 +5,8 @@ Jump to
 - [Simplicity vs. Flexibility](#simplicity-vs-flexibility)
 - [Load Balancing](#load-balancing)
 - [VPC and ENI](#vpc-and-eni)
-- [ECS notes](./ECS/README.md)
-- [EKS notes](./EKS/README.md)
+- [ECS notes](README.md)
+- [EKS notes](../EKS/README.md)
 
 ---
 ## What are ECS and EKS
@@ -48,8 +48,8 @@ Jump to
     - EKS also offers access to Kubernetes' native security tooling that allows admins and developers can benefit from. E.g., admins can analyze Kubernetes audit logs to investigate and identify security vulnerabilities or incidents (RBAC).
 
 See also
-- [ECS/README](./ECS/README.md)
-- [EKS/README](./EKS/README.md)
+- [ECS/README](README.md)
+- [EKS/README](../EKS/README.md)
 - [Amazon ECS vs. EKS: Which Container Service to Choose in 2022?](https://www.simform.com/blog/amazon-ecs-vs-eks/)
 
 
@@ -98,5 +98,5 @@ This is due to the way it uses ENIs.
 Note: Sharing ENIs between instances comes with a limitation - you are not able to restrict traffic with a security group per pod, as the ENI and therefore the security group is shared with multiple pods.
 
 See also
-- ENI trunking in [ECS/README](./ECS/README.md)
+- ENI trunking in [ECS/README](README.md)
 - [Amazon ECS vs EKS: Which Service is Right for You](https://www.missioncloud.com/blog/amazon-ecs-vs-eks-which-service-is-right-for-you)

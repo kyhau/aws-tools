@@ -2,7 +2,7 @@
 
 ECS templates are modified based on https://github.com/aws-samples/ecs-refarch-cloudformation.
 
-1. [ECS-VPV.template](ECS-VPC.template)
+1. [ECS-VPC.template.json](ECS-VPC.template.json)
 
     Deploy a VPC, with a pair of public and private subnets spread across two
     Availability Zones. It deploys an Internet Gateway, with a default route on
@@ -15,13 +15,13 @@ https://aws-quickstart.s3.amazonaws.com/quickstart-linux-bastion/templates/linux
     Deploy a SSH bastion instance in the public subnets for connecting to container
     instances in private subnets.
 
-1. [ECS-LoadBalancer.template](ECS-LoadBalancer.template)
+1. [ECS-LoadBalancer.template.json](ECS-LoadBalancer.template.json)
 
     Deploy an Application Load Balancer that exposes our various ECS services.
     We create them it a separate nested template, so it can be referenced by
     all of the other nested templates.
 
-1. [ECS-Cluster.template](ECS-Cluster.template)
+1. [ECS-Cluster.template.json](ECS-Cluster.template.json)
 
     Deploy an ECS cluster to the provided VPC and subnets using an Auto Scaling Group.
     - Set up and initialise EC2 environment with CloudWatch `awslogs` enabled. 
@@ -36,12 +36,12 @@ https://aws-quickstart.s3.amazonaws.com/quickstart-linux-bastion/templates/linux
        - `autoscaling:EC2_INSTANCE_TERMINATE`
        - `autoscaling:EC2_INSTANCE_TERMINATE_ERROR`
             
-1. [ECS-ServiceBase.template](ECS-ServiceBase.template)
+1. [ECS-ServiceBase.template.json](ECS-ServiceBase.template.json)
 
     Create CloudWatchLogsGroup, Role policies to be shared by multiple Tasks
     (Definitions). 
 
-1. [ECS-LifecycleHook.template](ECS-LifecycleHook.template)
+1. [ECS-LifecycleHook.template.json](ECS-LifecycleHook.template.json)
 
     Deploy a Lambda Function and Auto Scaling Lifecycle Hook to drain Tasks
     from your Container Instances when an Instance is selected for Termination

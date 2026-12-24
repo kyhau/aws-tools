@@ -38,7 +38,7 @@
 
 - [CloudMapper](https://github.com/duo-labs/cloudmapper): analyzes AWS environments, supports auditing for security issues. [duo-labs/cloudmapper](https://github.com/duo-labs/cloudmapper)
 
-- [Former2]((https://github.com/iann0036/former2)): generates CloudFormation / Terraform / Troposphere templates from existing AWS resources. [iann0036/former2](https://github.com/iann0036/former2)
+- [Former2](https://github.com/iann0036/former2): generates CloudFormation / Terraform / Troposphere templates from existing AWS resources. [iann0036/former2](https://github.com/iann0036/former2)
 
 - CloudFormation Region parity: handles Region parity with IaC. [aws-samples/aws-cloudformation-region-parity](https://github.com/aws-samples/aws-cloudformation-region-parity)
 
