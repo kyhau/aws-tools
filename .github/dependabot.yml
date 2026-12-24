@@ -88,9 +88,7 @@ updates:
       - /Bedrock/cdk/agent-aoss/app/lambda/collections
       - /Bedrock/cdk/agent-aoss/app/lambda/kb_sync
       - /CodeBuild/cloudformation-codebuild-container
-      - /EB/aws-eb-app-template/app
       - /Lambda/Lambda-Container-Image/alpine-base-python
-      - /Lambda/Lambda-Container-Image/aws-base-python
     schedule:
       interval: weekly
       day: monday
