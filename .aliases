@@ -3,12 +3,12 @@
 
 REPO_HOME="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
-alias aws-acm-list-certificates='python3 ${REPO_HOME}/_common/cli/list_acm_certificates.py'
+alias aws-acm-list-certificates='python3 ${REPO_HOME}/aws-multi/scripts/list_acm_certificates.py'
 
 alias aws-ami-find-by-amiid='aws ec2 describe-images --image-id '
-alias aws-ami-latest='python3 ${REPO_HOME}/_common/cli/get_ec2_latest_amis.py'
+alias aws-ami-latest='python3 ${REPO_HOME}/aws-multi/scripts/get_ec2_latest_amis.py'
 
-alias aws-apigws='python3 ${REPO_HOME}/_common/cli/list_apigateway_apis.py'
+alias aws-apigws='python3 ${REPO_HOME}/aws-multi/scripts/list_apigateway_apis.py'
 alias aws-apigw-deploy='python3 ${REPO_HOME}/APIGateway/deploy_apigw.py'
 alias aws-apigw-v2-deploy='python3 ${REPO_HOME}/APIGateway/deploy_apigw_v2.py'
 
@@ -24,19 +24,19 @@ alias aws-cloudformation-to-dot-to-image='python3 ${REPO_HOME}/CloudFormation/cf
 alias aws-cloudformation-list-stacks='python3 ${REPO_HOME}/CloudFormation/list_stacks.py'
 alias aws-cloudformation-validate-template='aws cloudformation validate-template --template-body'
 
-alias aws-cloudtrail-lookup-events='python3 ${REPO_HOME}/_common/cli/lookup_cloudtrail_events.py'
+alias aws-cloudtrail-lookup-events='python3 ${REPO_HOME}/aws-multi/scripts/lookup_cloudtrail_events.py'
 alias aws-cloudtrail-list-security-event-names='python3 ${REPO_HOME}/CloudTrail/list_cloudtrail_security_event_names.py'
 alias aws-cloudtrail-ref-event-names='browser https://gist.github.com/pkazi/8b5a1374771f6efa5d55b92d8835718c'
 
-alias aws-cloudwatch-insights='python3 ${REPO_HOME}/_common/cli/query_cloudwatch_logs_insights.py'
+alias aws-cloudwatch-insights='python3 ${REPO_HOME}/aws-multi/scripts/query_cloudwatch_logs_insights.py'
 alias aws-cloudwatch-log-send-sample-event='python3 ${REPO_HOME}/CloudWatch/send_cloudwatch_log_event.py'
-alias aws-cloudwatch-put-cloudwatch-dashboard='python3 ${REPO_HOME}/_common/cli/put_cloudwatch_dashboard.py'
+alias aws-cloudwatch-put-cloudwatch-dashboard='python3 ${REPO_HOME}/aws-multi/scripts/put_cloudwatch_dashboard.py'
 
 alias aws-cognito-token='python3 ${REPO_HOME}/Cognito/cognito_token.py'
 
 alias aws-config-list-all-resource-types='. ${REPO_HOME}/Config/list_all_aws_config_resource_types.sh'
-alias aws-config-query='python3 ${REPO_HOME}/_common/cli/query_config_resources.py'
-alias aws-config-query-aggregate='python3 ${REPO_HOME}/_common/cli/query_config_aggregate_resources.py'
+alias aws-config-query='python3 ${REPO_HOME}/aws-multi/scripts/query_config_resources.py'
+alias aws-config-query-aggregate='python3 ${REPO_HOME}/aws-multi/scripts/query_config_aggregate_resources.py'
 
 alias aws-database-status-check='python3 ${REPO_HOME}/_Others/list_databases_status.py'
 
@@ -45,16 +45,16 @@ alias aws-ddb-enable-contributor-insights='aws dynamodb update-contributor-insig
 alias aws-ddb-search='python3 ${REPO_HOME}/DynamoDB/search_dynamodb.py'
 alias aws-ddb-start-local='. ${REPO_HOME}/DynamoDB/start_dynamodb_local.sh'
 
-alias aws-ec2-instances='python3 ${REPO_HOME}/_common/cli/list_ec2_instances.py'
+alias aws-ec2-instances='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_instances.py'
 alias aws-ec2-check-userdata='python3 ${REPO_HOME}/EC2/UserData/check_UserData.py'
 alias aws-ec2-create-key-pair='.  ${REPO_HOME}/EC2/create_key_pair.sh'
-alias aws-ec2-db-instances-based-on-ports='python3 ${REPO_HOME}/_common/cli/list_ec2_db_instances_by_ports.py'
-alias aws-ec2-unreachable='python3 ${REPO_HOME}/_common/cli/list_ec2_unreachable_instances.py'
-alias aws-ec2-security-groups='python3 ${REPO_HOME}/_common/cli/list_ec2_security_groups.py'
+alias aws-ec2-db-instances-based-on-ports='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_db_instances_by_ports.py'
+alias aws-ec2-unreachable='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_unreachable_instances.py'
+alias aws-ec2-security-groups='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_security_groups.py'
 
 alias aws-ecs-list-task-definitions-inactive='aws ecs list-task-definitions --status INACTIVE --no-cli-pager'
 
-alias aws-ecr-list-used-images-having-critical-or-high-severity-findings='python3 ${REPO_HOME}/_common/cli/list_ecr_used_images_with_critical_or_high_findings.py'
+alias aws-ecr-list-used-images-having-critical-or-high-severity-findings='python3 ${REPO_HOME}/aws-multi/scripts/list_ecr_used_images_with_critical_or_high_findings.py'
 alias aws-ecr-get-login='aws ecr get-login --no-include-email'
 
 alias aws-ecs-account-setting-fargateVCPULimit='aws ecs list-account-settings --effective-settings --name fargateVCPULimit'
@@ -63,54 +63,54 @@ alias aws-fault-tolerance-analyser='python3 ${REPO_HOME}/../fault-tolerance-anal
 
 alias aws-health-affected-entities-for-organization='python3 ${REPO_HOME}/Health/health_org_helper.py'
 
-alias aws-guardduty-findings='python3 ${REPO_HOME}/_common/cli/list_guardduty_findings.py'
+alias aws-guardduty-findings='python3 ${REPO_HOME}/aws-multi/scripts/list_guardduty_findings.py'
 
-alias aws-iam-account-authorization-details='python3 ${REPO_HOME}/_common/cli/get_iam_account_authorization_details.py'
+alias aws-iam-account-authorization-details='python3 ${REPO_HOME}/aws-multi/scripts/get_iam_account_authorization_details.py'
 alias aws-iam-account-id-from-access-key-id='python3 ${REPO_HOME}/IAM/account_id_from_access_key.py'
 alias aws-iam-list-aws-managed-policies-to-files='python3 ${REPO_HOME}/IAM/list_aws_managaed_policies_to_files.sh'
-alias aws-iam-list-users='python3 ${REPO_HOME}/_common/cli/list_iam_users.py'
+alias aws-iam-list-users='python3 ${REPO_HOME}/aws-multi/scripts/list_iam_users.py'
 alias aws-iam-lookup-identities='python3 ${REPO_HOME}/Security/lookup_iam_identities.py'
 alias aws-iam-ref-unique-identifiers='browser https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-unique-ids'
 
 
-alias aws-ip-lookup='python3 ${REPO_HOME}/_common/cli/find_ec2_subnet_for_ip.py'
+alias aws-ip-lookup='python3 ${REPO_HOME}/aws-multi/scripts/find_ec2_subnet_for_ip.py'
 alias aws-ip-ranges='curl https://ip-ranges.amazonaws.com/ip-ranges.json'
 alias aws-ip-ranges-link='echo https://ip-ranges.amazonaws.com/ip-ranges.json'
 
 alias aws-lambda-add-permission-for-apigw='python3 ${REPO_HOME}/APIGateway/lambda_permissions_for_apigw.py'
 alias aws-lambda-deploy='python3 ${REPO_HOME}/Lambda/deploy_lambda.py'
-alias aws-lambda-functions='python3 ${REPO_HOME}/_common/cli/list_lambda_functions.py'
-alias aws-lambda-layers='python3 ${REPO_HOME}/_common/cli/list_lambda_layers.py'
+alias aws-lambda-functions='python3 ${REPO_HOME}/aws-multi/scripts/list_lambda_functions.py'
+alias aws-lambda-layers='python3 ${REPO_HOME}/aws-multi/scripts/list_lambda_layers.py'
 
 alias aws-msk-cluster-bootstrap-broker-string='aws kafka get-bootstrap-brokers --query BootstrapBrokerStringTls --cluster-arn '
 alias aws-msk-cluster-zookeeper-connect-string='aws kafka describe-cluster --query ClusterInfo.ZookeeperConnectString --cluster-arn '
 alias aws-msk-list-nodes='python3 ${REPO_HOME}/MSK/msk_list_nodes.py'
 
-alias aws-organizations-list-accounts='python3 ${REPO_HOME}/_common/cli/list_organizations_accounts.py'
-alias aws-organizations-list-policies='python3 ${REPO_HOME}/_common/cli/list_organizations_policies.py'
+alias aws-organizations-list-accounts='python3 ${REPO_HOME}/aws-multi/scripts/list_organizations_accounts.py'
+alias aws-organizations-list-policies='python3 ${REPO_HOME}/aws-multi/scripts/list_organizations_policies.py'
 
 alias aws-public-account-ids='python3 ${REPO_HOME}/AWS-Public/aws-public-account-ids.py'
 alias aws-public-ip-address-ranges='python3 ${REPO_HOME}/AWS-Public/aws-public-ip-address-ranges.py'
 
-alias aws-rds-cluster-endpoints='python3 ${REPO_HOME}/_common/cli/list_rds_cluster_endpoints.py'
-alias aws-rds-clusters='python3 ${REPO_HOME}/_common/cli/list_rds_clusters.py'
-alias aws-rds-instances='python3 ${REPO_HOME}/_common/cli/list_rds_instances.py'
+alias aws-rds-cluster-endpoints='python3 ${REPO_HOME}/aws-multi/scripts/list_rds_cluster_endpoints.py'
+alias aws-rds-clusters='python3 ${REPO_HOME}/aws-multi/scripts/list_rds_clusters.py'
+alias aws-rds-instances='python3 ${REPO_HOME}/aws-multi/scripts/list_rds_instances.py'
 alias aws-rds-describe-db-engine-versions-aurora='aws rds describe-db-engine-versions --engine aurora --query "DBEngineVersions[].EngineVersion"'
 alias aws-rds-describe-db-engine-versions-aurora-mysql='aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"'
 alias aws-rds-describe-db-engine-versions-aurora-postgresql='aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"'
 
 alias aws-resource-list-with-config='python3 ${REPO_HOME}/Config/list_resources_with_configservice.py'
-alias aws-resource-list-with-resourcegroupstaggingapi='python3 ${REPO_HOME}/_common/cli/list_resourcegroupstaggingapi_resources.py'
+alias aws-resource-list-with-resourcegroupstaggingapi='python3 ${REPO_HOME}/aws-multi/scripts/list_resourcegroupstaggingapi_resources.py'
 
-alias aws-r53-hostedzones='python3 ${REPO_HOME}/_common/cli/list_route53_hosted_zones.py'
-alias aws-r53-resolver-endpoints-and-ips='python3 ${REPO_HOME}/_common/cli/list_route53resolver_endpoints_and_ips.py'
+alias aws-r53-hostedzones='python3 ${REPO_HOME}/aws-multi/scripts/list_route53_hosted_zones.py'
+alias aws-r53-resolver-endpoints-and-ips='python3 ${REPO_HOME}/aws-multi/scripts/list_route53resolver_endpoints_and_ips.py'
 
-alias aws-s3-buckets='python3 ${REPO_HOME}/_common/cli/list_s3_buckets.py'
+alias aws-s3-buckets='python3 ${REPO_HOME}/aws-multi/scripts/list_s3_buckets.py'
 alias aws-s3-size='aws s3 ls --summarize --human-readable --recursive s3://'
 
 alias aws-secretsmanager-get-secret='python3 ${REPO_HOME}/SecretsManager/get_secret.py'
 
-alias aws-securityhub-list-standards-controls='python3 ${REPO_HOME}/_common/cli/list_securityhub_standard_controls.py'
+alias aws-securityhub-list-standards-controls='python3 ${REPO_HOME}/aws-multi/scripts/list_securityhub_standard_controls.py'
 
 alias aws-sfn-start-local='. ${REPO_HOME}/StepFunctions/start_stepfunctions_local.sh'
 alias aws-sfn-start-local-container='. ${REPO_HOME}/StepFunctions/start_stepfunctions_local_docker.sh'
@@ -126,20 +126,20 @@ alias aws-ssm-parameters-list-global-infrastructure='. ${REPO_HOME}/SSM/ssm_para
 alias aws-ssm-start-session='aws ssm start-session --target'
 alias aws-ssm-start-session-rdp='aws ssm start-session --document-name AWS-StartPortForwardingSession --parameters "portNumber"=["3389"],"localPortNumber"=["9999"] --target '
 
-alias aws-subnet-ip-usage='python3 ${REPO_HOME}/_common/cli/list_ec2_subnet_available_ips.py'
+alias aws-subnet-ip-usage='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_subnet_available_ips.py'
 
-alias aws-tag-list='python3 ${REPO_HOME}/_common/cli/list_service_resource_tags.py'
+alias aws-tag-list='python3 ${REPO_HOME}/aws-multi/scripts/list_service_resource_tags.py'
 
-alias aws-trustedadvisor-list-result='python3 ${REPO_HOME}/_common/cli/get_trustedadvisor_check_results.py'
+alias aws-trustedadvisor-list-result='python3 ${REPO_HOME}/aws-multi/scripts/get_trustedadvisor_check_results.py'
 
-alias aws-vpc-flow-logs='python3 ${REPO_HOME}/_common/cli/query_ec2_vpc_flow_logs.py'
-alias aws-vpcs='python3 ${REPO_HOME}/_common/cli/list_ec2_vpcs.py'
+alias aws-vpc-flow-logs='python3 ${REPO_HOME}/aws-multi/scripts/query_ec2_vpc_flow_logs.py'
+alias aws-vpcs='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_vpcs.py'
 
-alias aws-vpc-endpoints='python3 ${REPO_HOME}/_common/cli/list_ec2_vpc_endpoints.py'
-alias aws-vpc-endpoint-gateway-prefix-list='python3 ${REPO_HOME}/_common/cli/list_ec2_vpc_endpoint_prefix_lists.py'
-alias aws-vpc-endpoint-services='python3 ${REPO_HOME}/_common/cli/list_ec2_vpc_endpoint_services.py'
+alias aws-vpc-endpoints='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_vpc_endpoints.py'
+alias aws-vpc-endpoint-gateway-prefix-list='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_vpc_endpoint_prefix_lists.py'
+alias aws-vpc-endpoint-services='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_vpc_endpoint_services.py'
 
-alias aws-vpn-connections='python3 ${REPO_HOME}/_common/cli/list_ec2_vpn_connections.py'
+alias aws-vpn-connections='python3 ${REPO_HOME}/aws-multi/scripts/list_ec2_vpn_connections.py'
 
 alias aws-workspaces-details='python3 ${REPO_HOME}/Workspaces/list_workspaces_details.py'
 alias aws-workspace-restore-rebuild='python3 ${REPO_HOME}/Workspaces/workspace_restore_rebuild.py'

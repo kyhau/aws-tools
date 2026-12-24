@@ -1,6 +1,6 @@
 # aws-tools
 
-[![Common Helper Build](https://github.com/kyhau/aws-tools/actions/workflows/common-helper-build.yml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/common-helper-build.yml)
+[![AWS Multi Build](https://github.com/kyhau/aws-tools/actions/workflows/aws-multi-build.yml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/aws-multi-build.yml)
 [![Lint](https://github.com/kyhau/aws-tools/actions/workflows/lint.yaml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/lint.yaml)
 [![Codecov](https://codecov.io/gh/kyhau/aws-tools/branch/main/graph/badge.svg)](https://codecov.io/gh/kyhau/aws-tools)
 [![CodeQL](https://github.com/kyhau/aws-tools/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/kyhau/aws-tools/actions/workflows/codeql-analysis.yml)
@@ -41,7 +41,7 @@ Jump to:
 - [**cfn-lint**](https://github.com/aws-cloudformation/cfn-lint) - CloudFormation template validation
 
 ### 🔧 Development Tools
-- [**Poetry**](https://python-poetry.org/) - Python dependency management ([_common](./_common))
+- [**Poetry**](https://python-poetry.org/) - Python dependency management ([aws-multi](./aws-multi))
 - [**pytest**](https://pytest.org/) - Testing framework with coverage reporting
 - [**black**](https://github.com/psf/black) - Python code formatter
 - [**flake8**](https://github.com/PyCQA/flake8) - Python linting
@@ -50,7 +50,7 @@ Jump to:
 ### 🔐 Security & Code Quality
 - [**CodeQL**](https://codeql.github.com) - Automated security analysis ([workflow](.github/workflows/codeql-analysis.yml))
 - [**Gitleaks**](https://github.com/gitleaks/gitleaks) & [**TruffleHog**](https://github.com/trufflesecurity/trufflehog) - Secrets scanning ([workflow](.github/workflows/secrets-scan.yml))
-- [**Snyk**](https://github.com/snyk/actions) - Vulnerability scanning ([workflow](.github/workflows/common-helper-build.yml))
+- [**Snyk**](https://github.com/snyk/actions) - Vulnerability scanning ([workflow](.github/workflows/aws-multi-build.yml))
 - [**Dependabot**](https://docs.github.com/en/code-security/dependabot) - Automated dependency updates ([config](.github/dependabot.yml))
 
 ## To run the scripts
@@ -61,7 +61,7 @@ Jump to:
 
 ### For running Python scripts
 
-- Most of the Python scripts support processing multiple AWS accounts (via AWS profiles in `~/.aws/credentials`) and AWS regions using `AwsApiHelper` in the common [helper.aws.AwsApiHelper](./_common/helper/aws.py) module.
+- Most of the Python scripts support processing multiple AWS accounts (via AWS profiles in `~/.aws/credentials`) and AWS regions using `AwsApiHelper` in the common [helper.aws.AwsApiHelper](./aws-multi/awslib/aws.py) module.
 - Automated tests run with Python 3.10, 3.11, 3.12, 3.13
 - To start, install dependencies by running:
     ```

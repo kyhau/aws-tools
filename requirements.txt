@@ -1,5 +1,5 @@
 # Install the helper module - common lib for the Python tools in this repo
--e _common/.
+-e aws-multi/.
 
 ################################################################################
 # AWS related packages

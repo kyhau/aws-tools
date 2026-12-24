@@ -12,8 +12,8 @@ Jump to
 ## Using tools in this repo
 
 - [list_all_aws_config_resource_types.sh](./list_all_aws_config_resource_types.sh) - List all currently supported AWS Config Resource Types.
-- [query_config_aggregate_resources.py](../_common/cli/query_config_aggregate_resources.py) - Using select_aggregate_resource_config to query resources through Aggregator.
-- [query_config_resources.py](../_common/cli/query_config_resources.py) - Using select_resource_config to query resources for individual accounts.
+- [query_config_aggregate_resources.py](../aws-multi/scripts/query_config_aggregate_resources.py) - Using select_aggregate_resource_config to query resources through Aggregator.
+- [query_config_resources.py](../aws-multi/scripts/query_config_resources.py) - Using select_resource_config to query resources for individual accounts.
 - Some predefined SQL files can be found in [sql_files](./sql_files/)
 
 
