@@ -9,6 +9,11 @@ permissions:
   checks: read    # read the results of the other workflows on this commit
   contents: read  # checkout the gate script
 
+# A new push replaces the gate run for the previous commit
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ci-gate:
     name: CI gate
