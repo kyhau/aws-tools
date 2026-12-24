@@ -49,6 +49,15 @@ poetry install
 pip install -e .
 ```
 
+### CLI scripts (`cli/`)
+
+`cli/` holds the AWS list, lookup and query scripts that use `helper` (mostly `helper.aws.AwsApiHelper`, which runs a call across all profiles and regions). File names start with a verb and then the AWS client, e.g. `list_apigateway_custom_domains.py`. Install the package first, then run a script:
+
+```bash
+poetry install
+poetry run python cli/list_ec2_instances.py --help
+```
+
 ### Available Console Scripts
 
 After installation, the following commands are available:
