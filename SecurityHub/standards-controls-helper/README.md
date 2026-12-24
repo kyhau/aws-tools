@@ -27,10 +27,10 @@ Example file content:
 
 ## Usage
 
-First, install requirements
+First, install the dependencies (from the repository root, see [README](../../README.md)):
 
 ```bash
-pip install -r requirements.txt
+make setup-init
 ```
 
 ### To generate summary and compare AWS FSBP standards controls for a list of regions
