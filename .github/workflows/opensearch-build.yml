@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - .github/workflows/opensearch-build.yml
+      - .flake8
       - .tool-versions
       - OpenSearch/cdk/**
 

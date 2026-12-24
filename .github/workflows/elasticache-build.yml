@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - .github/workflows/elasticache-build.yml
+      - .flake8
       - .tool-versions
       - ElastiCache-Redis/cdk/**
 

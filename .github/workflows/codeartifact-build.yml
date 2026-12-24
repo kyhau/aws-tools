@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - .github/workflows/codeartifact-build.yml
+      - .flake8
       - .tool-versions
       - CodeArtifact/cdk/**
   workflow_dispatch:
