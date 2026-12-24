@@ -23,7 +23,6 @@ classifiers = [
 dependencies = [
     "boto3==1.35.19",
     "click==8.1.7",
-    "docker==7.1.0",
     "InquirerPy==0.3.4",
     "prompt-toolkit>=3.0.13",
     "pyyaml==6.0.2",
@@ -35,8 +34,6 @@ Repository = "https://github.com/kyhau/aws-tools/"
 
 [project.scripts]
 helper = "helper:main"
-dockerc = "helper.docker:find_non_running_containers"
-dockeri = "helper.docker:find_dangling_images"
 
 # Poetry-specific configuration
 [tool.poetry]

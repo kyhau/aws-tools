@@ -54,13 +54,10 @@ pip install -e .
 After installation, the following commands are available:
 
 - **`helper`** - Main helper CLI
-- **`dockerc`** - Find and remove non-running containers
-- **`dockeri`** - Find and remove dangling images
 
 ```bash
 # Run commands
-dockerc --help
-dockeri --help
+helper --help
 ```
 
 ## 🧪 Development
@@ -129,16 +126,6 @@ session = get_boto3_session()
 credentials = assume_role(role_arn, session_name)
 ```
 
-### Docker Utilities
-
-```bash
-# Find and list non-running containers
-dockerc
-
-# Find and list dangling images
-dockeri
-```
-
 ### File I/O
 
 ```python
@@ -182,25 +169,19 @@ _common/
 │   ├── __init__.py
 │   ├── aws.py          # AWS helper functions
 │   ├── date_time.py    # Date/time utilities
-│   ├── docker.py       # Docker utilities
 │   ├── file_io.py      # File I/O operations
-│   ├── http.py         # HTTP utilities
 │   ├── logger.py       # Logging configuration
 │   ├── selector.py     # Interactive selectors
-│   ├── ser.py          # Serialization utilities
-│   └── wrappers.py     # Function wrappers
+│   └── ser.py          # Serialization utilities
 ├── tests/              # Test suite
 │   ├── conftest.py
 │   ├── test_aws.py
 │   ├── test_datetime.py
-│   ├── test_docker.py
 │   ├── test_file_io.py
-│   ├── test_http.py
-│   ├── test_init.py
 │   ├── test_logger.py
+│   ├── test_init.py
 │   ├── test_selector.py
-│   ├── test_ser.py
-│   └── test_wrappers.py
+│   └── test_ser.py
 ├── pyproject.toml      # Poetry configuration
 ├── Makefile            # Development commands
 └── README.md           # This file
