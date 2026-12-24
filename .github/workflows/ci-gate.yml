@@ -15,10 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      # Use the gate script from the base branch, not from the pull request
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
 
       - name: Wait for the other checks
         run: .github/scripts/ci-gate.sh "${GITHUB_REPOSITORY}" "${HEAD_SHA}" "CI gate"
