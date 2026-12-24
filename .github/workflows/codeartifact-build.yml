@@ -5,8 +5,12 @@ on:
   push:
     paths:
       - .github/workflows/codeartifact-build.yml
+      - .tool-versions
       - CodeArtifact/cdk/**
   workflow_dispatch:
+
+permissions:
+  contents: read  # checkout repository source
 
 concurrency:
   cancel-in-progress: true
@@ -26,11 +30,11 @@ jobs:
     env:
       ENV_STAGE: dev
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - run: make lint-python
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .tool-versions
       - name: Set up aws-cdk
         run: make install-cdk
       - name: Print deployment environment
@@ -44,10 +48,7 @@ jobs:
         run: make synth
 
       - name: Run cdk-validator-cfnguard
-        env:
-          ENV: ${{ needs.common.outputs.environment }}
-        run: |
-          make test-with-cdk-validator-cfnguard
+        run: make test-with-cdk-validator-cfnguard
 
   account-stack:
     name: Test account-specific resources IaC
@@ -58,11 +59,11 @@ jobs:
     env:
       ENV_STAGE: dev
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - run: make lint-python
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .tool-versions
       - name: Set up aws-cdk
         run: make install-cdk
       - name: Print deployment environment
