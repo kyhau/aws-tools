@@ -48,6 +48,6 @@ pip-audit                 # https://github.com/pypa/pip-audit
 
 # Not used directly. Minimum versions that fix vulnerabilities Snyk reports in the
 # dependencies of cfn-lint and awscurl (Snyk project kyhau/aws-tools:requirements-cli.txt)
-setuptools>=65.5.1
+setuptools>=84.2.1
 sympy>=1.14.0
 urllib3>=2.2.2
