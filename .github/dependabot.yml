@@ -20,7 +20,9 @@ updates:
           - minor
 
   - package-ecosystem: uv
-    directory: /aws-multi
+    directories:
+      - /
+      - /aws-multi
     schedule:
       interval: weekly
       day: monday
@@ -50,8 +52,10 @@ updates:
   - package-ecosystem: pip
     directories:
       - /**
-    exclude-paths:
+    exclude-paths:  # uv projects, covered by the uv block
       - aws-multi/**
+      - pyproject.toml
+      - uv.lock
     schedule:
       interval: weekly
       day: monday

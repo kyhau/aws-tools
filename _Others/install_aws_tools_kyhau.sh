@@ -2,7 +2,7 @@
 # Install https://github.com/kyhau/aws-tools
 
 set -e
-# TODO: Create and activate virtualenv for not installing in global python environment
+# Dependencies go into the project .venv (uv), not the global Python environment
 
 SRC_HOME="$( cd "$( dirname -- "$0" )" && pwd )/aws-tools"
 
@@ -14,7 +14,7 @@ else
 fi
 
 pushd aws-tools
-pip install -r requirements.txt
+make setup-init
 
 source .aliases
 popd

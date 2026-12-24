@@ -27,7 +27,7 @@ Jump to:
 ## Built with
 
 ### 💻 Languages & Technologies
-- **Python** (3.10, 3.11, 3.12, 3.13) - Primary language for automation and tools
+- **Python** (3.14 and above) - Primary language for automation and tools
 - **Shell** (Bash) - System scripts and automation
 - **PowerShell** - Windows automation
 - **JavaScript/TypeScript** - AWS Lambda functions and CDK constructs
@@ -61,15 +61,13 @@ Jump to:
 
 ### For running Python scripts
 
-- Most of the Python scripts support processing multiple AWS accounts (via AWS profiles in `~/.aws/credentials`) and AWS regions using `AwsApiHelper` in the common [helper.aws.AwsApiHelper](./aws-multi/awslib/aws.py) module.
-- Automated tests run with Python 3.10, 3.11, 3.12, 3.13
-- To start, install dependencies by running:
+Requires [uv](https://docs.astral.sh/uv/). The Python and uv versions are in [`.tool-versions`](.tool-versions).
+
+- [aws-multi](./aws-multi) holds the scripts that run across all AWS profiles in `~/.aws` and all regions, with its own `Makefile`: `make -C aws-multi setup-init`.
+- The other Python scripts use the root project: `make setup-init`. `make lint` runs yamllint and cfn-lint, the same as the Lint workflow.
+- Set aliases (optional). Each alias runs its script with `uv run` in the right project, so nothing is installed in a global environment:
     ```
-    pip3 install -r requirements.txt
-    ```
-- Set aliases (optional):
-    ```
-    source .aliases
+    source .aliases          # or .aliases-macos
     ```
 
 ### For running CLI tools and shell scripts

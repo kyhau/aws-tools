@@ -1,2 +1,26 @@
+# Python environment for the scripts outside aws-multi, and the repository-wide
+# lint tools. aws-multi/ is a separate uv project with its own pyproject.toml.
+[project]
+name = "aws-tools"
+version = "0.0.0"
+description = "Scripts and lint tools for kyhau/aws-tools (excluding aws-multi)"
+requires-python = ">=3.14,<4.0"
+dependencies = [
+    "boto3>=1.35,<2.0",
+    "click>=8.1,<9.0",
+    "pyyaml>=6.0.4,<7.0",
+    "requests>=2.32,<3.0",
+]
+
+[dependency-groups]
+dev = [
+    "cfn-lint>=1.64.0,<2.0",
+    "yamllint>=1.37,<2.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.12.18,<0.15"
+
 [tool.black]
 line-length = 100
