@@ -12,7 +12,7 @@ alias aws-apigws='python3 ${REPO_HOME}/_common/cli/list_apigateway_apis.py'
 alias aws-apigw-deploy='python3 ${REPO_HOME}/APIGateway/deploy_apigw.py'
 alias aws-apigw-v2-deploy='python3 ${REPO_HOME}/APIGateway/deploy_apigw_v2.py'
 
-alias aws-apis-test='python3 ${REPO_HOME}/API/check_aws_apis.py'
+alias aws-apis-test='python3 ${REPO_HOME}/_Others/check_aws_apis.py'
 
 alias aws-athena-query-execution='python3 ${REPO_HOME}/Athena/athena_query_execution.py'
 
@@ -108,14 +108,14 @@ alias aws-r53-resolver-endpoints-and-ips='python3 ${REPO_HOME}/_common/cli/list_
 alias aws-s3-buckets='python3 ${REPO_HOME}/_common/cli/list_s3_buckets.py'
 alias aws-s3-size='aws s3 ls --summarize --human-readable --recursive s3://'
 
-alias aws-secretsmanager-get-secret='python3 ${REPO_HOME}/SecretManager/get_secret.py'
+alias aws-secretsmanager-get-secret='python3 ${REPO_HOME}/SecretsManager/get_secret.py'
 
 alias aws-securityhub-list-standards-controls='python3 ${REPO_HOME}/_common/cli/list_securityhub_standard_controls.py'
 
 alias aws-sfn-start-local='. ${REPO_HOME}/StepFunctions/start_stepfunctions_local.sh'
 alias aws-sfn-start-local-container='. ${REPO_HOME}/StepFunctions/start_stepfunctions_local_docker.sh'
 
-alias aws-shield-attack-event-ips='python3 ${REPO_HOME}/WAF-FirewallManager-Shield/aws_shield_attack_event_ips.py'
+alias aws-shield-attack-event-ips='python3 ${REPO_HOME}/WAF-FirewallManager-Shield/shield_attack_event_ips.py'
 
 alias aws-sts-decode-authorization-message='aws sts decode-authorization-message --encoded-message'
 alias aws-sts-get-caller-identity='aws sts get-caller-identity'
@@ -189,7 +189,7 @@ alias update-aws-eks-aws-iam-authenticator='. ${REPO_HOME}/EKS/install_eks_aws_i
 alias update-aws-eks-node-viewer='go install github.com/awslabs/eks-node-viewer/cmd/eks-node-viewer@latest'
 alias update-aws-eks-kubectl='. ${REPO_HOME}/EKS/install_eks_kubectl.sh'
 
-alias update-aws-fault-tolerance-analyser='. ${REPO_HOME}/_Others/fault-tolerance-analyser/install-fault-tolerance-analyser.sh'
+alias update-aws-fault-tolerance-analyser='. ${REPO_HOME}/FIS/fault-tolerance-analyser/install-fault-tolerance-analyser.sh'
 
 alias update-aws-sam-cli='. ${REPO_HOME}/SAM-and-ServerlessApplicationRepository/install-sam-cli.sh'
 alias update-aws-sam-cli-beta-cdk='. ${REPO_HOME}/SAM-and-ServerlessApplicationRepository/install-sam-cli-beta-cdk.sh'
