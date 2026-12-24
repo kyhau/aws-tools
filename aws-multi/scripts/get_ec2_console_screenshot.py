@@ -1,17 +1,18 @@
 """
 Retrieve a JPG-format screenshot of a running instance to help with troubleshooting.
 """
+import base64
 import logging
 import os
 
 import click
-from awslib.aws import AwsApiHelper, get_tag_value
+from awslib.aws import AwsApiHelper
 
 logging.getLogger().setLevel(logging.DEBUG)
 
 OUTPUT_DIR = "ec2_console_screentshots"
 
-os.makedirs(OSError, exist_ok=True)
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
 class Helper(AwsApiHelper):
@@ -23,9 +24,9 @@ class Helper(AwsApiHelper):
         for item in self.paginate(client, "describe_instances", kwargs):
             for i in item["Instances"]:
                 if i["State"]["Name"] == "running":
-                    id = instance["InstanceId"]
-                    filename = os.path.join(OUTPUT_DIR, f"{id}.jpeg")
-                    response = ec2.get_console_screenshot(InstanceId=id, WakeUp=True)
+                    instance_id = i["InstanceId"]
+                    filename = os.path.join(OUTPUT_DIR, f"{instance_id}.jpeg")
+                    response = client.get_console_screenshot(InstanceId=instance_id, WakeUp=True)
                     with open(filename, "wb") as f:
                         f.write(base64.b64decode(response["ImageData"]))
 

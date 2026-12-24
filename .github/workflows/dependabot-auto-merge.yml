@@ -1,4 +1,4 @@
-# Enables auto-merge for Dependabot updates not identified as major. GitHub merges
+# Enables auto-merge for Dependabot patch and minor updates. GitHub merges
 # the pull request once the checks required by branch protection pass. Major
 # updates are left for manual review.
 # Needs Allow auto-merge enabled in the repository settings.
@@ -6,15 +6,16 @@ name: Dependabot Auto-Merge
 
 on: pull_request
 
-permissions:
-  contents: write       # allow GitHub to squash-merge the dependency update
-  pull-requests: write  # enable auto-merge on the Dependabot pull request
+permissions: {}  # no access by default; the job sets what it needs
 
 jobs:
   dependabot:
     name: Enable auto-merge for patch/minor
     runs-on: ubuntu-latest
     if: github.actor == 'dependabot[bot]'
+    permissions:
+      contents: write       # allow GitHub to squash-merge the dependency update
+      pull-requests: write  # enable auto-merge on the Dependabot pull request
     steps:
       - name: Dependabot metadata
         id: metadata
@@ -23,8 +24,11 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Enable auto-merge
+        # Allow-list: only patch and minor updates. Anything else, including an empty
+        # update type, stays open for review. Docker updates are always manual.
         if: >-
-          steps.metadata.outputs.update-type != 'version-update:semver-major' &&
+          (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+           steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
           steps.metadata.outputs.package-ecosystem != 'docker'
         run: gh pr merge --auto --squash "$PR_URL"
         env:

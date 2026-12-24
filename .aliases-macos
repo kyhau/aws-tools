@@ -1,7 +1,7 @@
 #!/bin/bash
 # Set aliases for some generic scripts
 
-REPO_HOME="$(dirname "$(readlink -f "$0")")"
+REPO_HOME="$( cd "$( dirname "${BASH_SOURCE[0]:-$0}" )" >/dev/null 2>&1 && pwd )"
 
 # Run a script with the uv project it belongs to. UV_PROJECT_ENVIRONMENT is set
 # explicitly so that a global value in the shell is not used (or synced).

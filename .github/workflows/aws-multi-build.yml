@@ -9,6 +9,7 @@ on:
       - .github/workflows/aws-multi-build.yml
       - .tool-versions
       - aws-multi/awslib/**
+      - aws-multi/scripts/**
       - aws-multi/tests/**
       - aws-multi/Makefile
       - aws-multi/pyproject.toml

@@ -10,7 +10,7 @@
 .PHONY: help update-uv setup-venv setup-init install-python-deps install-ci \
         lock-python update-python-deps \
         test test-with-coverage \
-        format-python lint-python lint pre-commit \
+        format-python lint-python lint-scripts lint pre-commit \
         build clean clean-all
 
 ################################################################################
@@ -99,7 +99,10 @@ format-python: install-python-deps ## Format Python code with black
 lint-python: install-python-deps ## Lint Python code with flake8
 	uv run flake8 $(SRC_PATHS) $(TEST_PATHS)
 
-lint: lint-python ## Run all linters
+lint-scripts: install-python-deps ## Check scripts/ for syntax errors, undefined names and unused imports
+	uv run flake8 --select=E9,F63,F7,F82,F401 scripts
+
+lint: lint-python lint-scripts ## Run all linters
 
 pre-commit: format-python lint test-with-coverage ## Format, lint, test (run before committing)
 

@@ -1,11 +1,8 @@
 """
 A helper script to call describe_vpc_endpoints as well as lookup ENI IPs.
 """
-from boto3.session import Session
-from botocore.exceptions import ClientError
 import click
 import logging
-from time import time
 import yaml
 from awslib.aws import AwsApiHelper
 

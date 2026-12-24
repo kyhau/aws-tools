@@ -8,6 +8,9 @@ requires-python = ">=3.14,<4.0"
 dependencies = [
     "boto3>=1.35,<2.0",
     "click>=8.1,<9.0",
+    "InquirerPy>=0.3.4,<0.4",  # AWS-Public/aws-public-ip-address-ranges.py
+    "pycognito>=2024.5,<2027.0",  # Cognito/cognito_token.py
+    "pydot>=3.0,<5.0",  # CloudFormation/cfn_to_dot_to_image.py (also needs Graphviz)
     "pyyaml>=6.0.4,<7.0",
     "requests>=2.32,<3.0",
 ]
