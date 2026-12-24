@@ -28,23 +28,23 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "boto3", specifier = "==1.35.19" },
-    { name = "click", specifier = "==8.1.7" },
-    { name = "fire", specifier = "~=0.6" },
-    { name = "inquirerpy", specifier = "==0.3.4" },
-    { name = "prompt-toolkit", specifier = ">=3.0.13" },
-    { name = "pyyaml", specifier = "~=6.0.4" },
+    { name = "boto3", specifier = ">=1.35,<2.0" },
+    { name = "click", specifier = ">=8.1,<9.0" },
+    { name = "fire", specifier = ">=0.6,<1.0" },
+    { name = "inquirerpy", specifier = ">=0.3.4,<0.4" },
+    { name = "prompt-toolkit", specifier = ">=3.0.13,<4.0" },
+    { name = "pyyaml", specifier = ">=6.0.4,<7.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "black", specifier = "~=26.10.0" },
-    { name = "flake8", specifier = "~=7.3.0" },
+    { name = "black", specifier = ">=26.10,<27.0" },
+    { name = "flake8", specifier = ">=7.3,<8.0" },
 ]
 test = [
-    { name = "pytest", specifier = "~=9.1.0" },
-    { name = "pytest-cov", specifier = "~=7.0.0" },
-    { name = "pytest-mock", specifier = "~=3.15.0" },
+    { name = "pytest", specifier = ">=9.1,<10.0" },
+    { name = "pytest-cov", specifier = ">=7.0,<8.0" },
+    { name = "pytest-mock", specifier = ">=3.15,<4.0" },
 ]
 
 [[package]]

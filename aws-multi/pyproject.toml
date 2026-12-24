@@ -22,12 +22,12 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = [
-    "boto3==1.35.19",
-    "click==8.1.7",
-    "fire~=0.6",
-    "InquirerPy==0.3.4",
-    "prompt-toolkit>=3.0.13",
-    "pyyaml~=6.0.4",
+    "boto3>=1.35,<2.0",
+    "click>=8.1,<9.0",
+    "fire>=0.6,<1.0",
+    "InquirerPy>=0.3.4,<0.4",
+    "prompt-toolkit>=3.0.13,<4.0",
+    "pyyaml>=6.0.4,<7.0",
 ]
 
 [project.urls]
@@ -39,13 +39,13 @@ awslib = "awslib:print_all_console_scripts"
 
 [dependency-groups]
 dev = [
-    "black~=26.10.0",
-    "flake8~=7.3.0",
+    "black>=26.10,<27.0",
+    "flake8>=7.3,<8.0",
 ]
 test = [
-    "pytest~=9.1.0",
-    "pytest-cov~=7.0.0",
-    "pytest-mock~=3.15.0",
+    "pytest>=9.1,<10.0",
+    "pytest-cov>=7.0,<8.0",
+    "pytest-mock>=3.15,<4.0",
 ]
 
 [tool.black]
