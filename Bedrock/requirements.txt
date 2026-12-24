@@ -1,4 +1,4 @@
-boto3==1.35.19
-langchain==1.4.3
-langchain-community==0.3.27
-streamlit==1.66.1
+boto3==1.45.5
+langchain==1.7.0
+langchain-community==0.4.2
+streamlit==1.68.0
