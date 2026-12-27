@@ -22,7 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = [
-    "boto3>=1.45.5,<2.0",
+    "boto3>=1.45.8,<2.0",
     "click>=8.5.1,<9.0",
     "fire>=0.6,<1.0",
     "InquirerPy>=0.3.4,<0.4",
